@@ -14,8 +14,8 @@
 
     <ol>
 
-        <li>
-            <h2>
+        <h2> 
+            <li>
 
                 Comparativa de Rendimiento e Impacto (ImageMagick) <br>
                 1. Toma una de las fotos JPG de alta resolución. <br>
@@ -26,15 +26,118 @@
                 3. Pregunta de análisis: Compara el tamaño en KB de los tres archivos finales frente al archivo
                 original. ¿Cuál ofrece el mejor equilibrio entre calidad visible y peso?
 
-            </h2>
-        </li>
-
+            </li>
+        </h2>
+        
         <h2>Respuesta Ej1:</h2>
         <p>
             Comandos usados para la generación de las imagenes:
             <br>magick "astronauta.jpg" -quality 90 "ej1\astronautaQ90.webp"
             <br>magick "astronauta.jpg" -quality 75 "ej1\astronautaQ75.webp"
             <br>magick "astronauta.jpg" -quality 50 "ej1\astronautaQ50.webp"
+            <br>
+            ¿Cuál ofrece el mejor equilibrio entre calidad visible y peso?
+            <br>No noto diferencia entre ninguna, así que en mi caso, priorizaria la de menor peso
+        </p>
+
+        <h2>
+            <li>
+                Canal de Procesamiento Responsive (Sharp CLI)<br>
+                <br>Crea las variantes necesarias para una etiqueta &gt;picture>
+                responsiva a partir de una foto horizontal:<br>
+                <br>1. Genera una versión de escritorio: Ancho 1200px,
+                formato WebP, calidad 80.
+                <br>2. Genera una versión de tablet: Ancho 800px, formato WebP,
+                calidad 80.
+                <br>3. Genera una versión móvil: Ancho 400px, recorte cuadrado
+                ($1:1$) ajustado al centro, formato WebP, calidad 80.
+            </li>
+        </h2>
+
+        <h2>Respuesta Ej2:</h2>
+        <p>
+            Comandos usados:
+            <br>1. npx sharp-cli -i ./galaxia.jpg -o "./ej2/galaxia1200.webp" -f webp -q 80 resize 1200
+            <br>2. npx sharp-cli -i ./galaxia.jpg -o "./ej2/galaxia800.webp" -f webp -q 80 resize 800 
+            <br>3. npx sharp-cli -i ./galaxia.jpg -o "./ej2/galaxia400.webp" -f webp -q 80 resize 400 400
+        </p>
+        
+        <h2>Imagen responsiva:</h2>
+        <picture>
+            <!-- Pantallas de como máximo 600px-->
+            <source
+            media="(max-width: 600px)"
+            srcset="./taller-imagenes/ej2/galaxia400.webp"
+            type="image/webp">
+            <!-- Pantallas de como máximo 1024px-->
+            <source
+            media="(max-width: 1024px)"
+            srcset="./taller-imagenes/ej2/galaxia800.webp"
+            type="image/webp">
+            <!-- Pantallas de como mínimo 1025px-->
+            <source
+            media="(min-width: 1025px)"
+            srcset="./taller-imagenes/ej2/galaxia1200.webp"
+            type="image/webp">
+
+            <!-- Imagen de serie original-->
+            <img src="./galaxia.jpg" alt="Imagen de una galaxia">
+        </picture>
+        
+        <h2>
+            <li>
+                Automatización de Miniaturas para Catálogo
+                <br>Utilizando Sharp CLI:
+                <br>1. Procesa todas las imágenes JPG de tu carpeta para crear
+                miniaturas de $200 \times 200$ píxeles.
+                <br>2. El formato final debe ser AVIF con calidad 65.
+                <br>3. Los archivos resultantes deben guardarse en una subcarpeta
+                llamada /thumbs manteniendo el nombre original pero con 
+                la extensión .avif.
+            </li>
+        </h2>
+
+        <h2>Respuesta ejercicio 3:</h2>
+        <p>
+            Comando usado:
+            <br>npx sharp-cli -i ./*.jpg -o "./ej3/thumbs" -f avif -q 65 resize 200 200
+        </p>
+
+        <h2>
+            <li>
+                Script de Despliegue Masivo
+                Escribe un script en (optimizador.bat) o ejecuta un comando en lote que:
+                <br>1. Busque todas las imágenes de una carpeta.
+                <br>2. Si es PNG, la convierta a WebP transparente.
+                <br>3. Si es JPG, genere automáticamente dos versiones: una WebP y una AVIF.
+            </li>
+        </h2>
+
+        <h2>Respuesta ejercicio 4:</h2>
+        <p>
+            @echo off<br>
+            cd /d "%~dp0"<br>
+
+            REM Crear la carpeta de salida<br>
+            if not exist "ej4" mkdir "ej4"<br>
+
+            REM Convertir todos los PNG a WebP<br>
+            if exist "taller-imagenes\*.png" (<br>
+                call npx sharp-cli -i "./taller-imagenes/*.png" -o "./ej4/{name}.webp" -f webp -q 80<br>
+            )<br>
+
+            REM Convertir todos los JPG a WebP<br>
+            if exist "taller-imagenes\*.jpg" (<br>
+                call npx sharp-cli -i "./taller-imagenes/*.jpg" -o "./ej4/{name}.webp" -f webp -q 80<br>
+            )<br>
+
+            REM Convertir todos los JPG a AVIF<br>
+            if exist "taller-imagenes\*.jpg" (<br>
+                call npx sharp-cli -i "./taller-imagenes/*.jpg" -o "./ej4/{name}.avif" -f avif -q 65<br>
+            )<br>
+
+            echo Proceso terminado.<br>
+            pause<br>
         </p>
 
     </ol>
