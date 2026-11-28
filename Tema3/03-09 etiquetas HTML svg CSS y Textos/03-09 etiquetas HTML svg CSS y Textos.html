@@ -16,6 +16,196 @@
         Ejercicio 1. Crea cada uno de los ejemplos que aparecen en la práctica.
     </h2>
 
+    <div id="Ej1">
+        <h2>Ejemplo 1</h2>
+        <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <defs>
+                <style>
+                    #MyRect {
+                        stroke: black;
+                        fill: red;
+                    }
+                </style>
+            </defs>
+            <rect x="10" height="180" y="10" width="180" id="MyRect" />
+        </svg>
+        
+        <h2>Ejemplo 2</h2>
+        <svg viewBox="-100 -100 310 310" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+            <defs>
+                <style>
+                    #circ:hover {
+                        stroke: black;
+                        fill: blue;
+                    }
+                </style>
+            </defs>
+            <circle cx="100" cy="100" r="100" stroke="darkorange" fill="transparent" stroke-width="15" id="circ" />
+        </svg>
+        
+        <h2>Ejemplo 3</h2>
+        <svg viewBox="-100 -100 310 310" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+            <defs>
+                <style>
+                    #amarillo1:hover {
+                        stroke: #ffffAA;
+                    }
+        
+                    #amarillo2:hover {
+                        stroke: #ffff66;
+                    }
+        
+                    #amarillo3:hover {
+                        stroke: #FFFF00;
+                    }
+        
+                    #amarillo4:hover {
+                        stroke: orange;
+                    }
+        
+                    #amarillo5:hover {
+                        stroke: #AA5500;
+                    }
+                </style>
+            </defs>
+            <circle cx="100" cy="100" r="100" stroke="darkorange" fill="transparent" stroke-width="15" id="amarillo5" />
+            <circle cx="100" cy="100" r="80" stroke="orange" fill="transparent" stroke-width="12" id="amarillo1" />
+            <circle cx="100" cy="100" r="60" stroke="#EEEE00" fill="transparent" stroke-width="9" id="amarillo3" />
+            <circle cx="100" cy="100" r="40" stroke="#ffff00" fill="transparent" stroke-width="6" id="amarillo2" />
+            <circle cx="100" cy="100" r="20" stroke="#ffff77" fill="transparent" stroke-width="3" id="amarillo1" />
+        </svg>
+        
+        <h2>Ejemplo 4</h2>
+        <svg id="ej4" width="350" height="60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <style>
+                    #ej4 text {
+                        dominant-baseline: hanging;
+                        font: 28px Verdana, Helvetica, Arial, sans-serif;
+                    }
+                </style>
+            </defs>
+            <text> This is bold and red </text>
+        </svg>
+        
+        <h2>Ejemplo 5</h2>
+        <svg width="350" height="60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <style>
+                    #texto {
+                        dominant-baseline: hanging;
+                        font: 28px Verdana, Helvetica, Arial, sans-serif;
+                        stroke: red
+                    }
+        
+                    #texto:hover {
+                        stroke: green;
+                        fill: yellow
+                    }
+                </style>
+            </defs>
+            <text id="texto"> This is bold and red </text>
+        </svg>
+        
+        <h2>Ejemplo 6</h2>
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,20 L180,20 M20,50 L180,50 M20,80 L180,80" stroke="grey" />
+            <text dominant-baseline="auto" x="30" y="20">Auto</text>
+            <text dominant-baseline="middle" x="30" y="50">Middle</text>
+            <text dominant-baseline="hanging" x="30" y="80">Hanging</text>
+        </svg>
+        
+        <h2>Ejemplo 7</h2>
+        <svg id="ej7" width="350" height="60" xmlns="http://www.w3.org/2000/svg">
+            <text> This is <tspan font-weight="bold" fill="red"> bold and red</tspan> </text>
+            <style>
+                #ej7 text {
+                    dominant-baseline: hanging;
+                    font: 28px Verdana, Helvetica, Arial, sans-serif;
+                }
+            </style>
+        </svg>
+        
+        <h2>Ejemplo 8</h2>
+        <svg id="ej8" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+            <path id="my_path" d="M 20,20 C 80,60 100,40 120,20" fill="transparent" />
+            <text>
+                <textPath xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#my_path">
+                    Viva el Barcelona
+                </textPath>
+            </text>
+            <style>
+                #ej8 text {
+                    dominant-baseline: hanging;
+                    font: 28px Verdana, Helvetica, Arial, sans-serif;
+                }
+            </style>
+        </svg>
+        
+        <h2>Ejemplo 9</h2>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200">
+            <path id="my_path3" d="M 20,20 C 80,60 100,40 300,20 " fill="transparent" stroke-width="2"
+                fill="url('#radialGradient2')" />
+            <text>
+                <textPath xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#my_path3" stroke="url('#linearGradient2')"
+                    fill="url('#linearGradient2')">
+                    Viva Torremolinos
+                </textPath>
+            </text>
+        </svg>
+        
+        <h2>Ejemplo 9b</h2>
+        <svg width="600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15">
+            <path id="my_path3" d="M 20,20 C 80,60 100,40 300,20 " fill="transparent" stroke-width="2" />
+            <text>
+                <textPath xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#my_path3" fill="red" style="font-size: 0.5px">
+                    Me gustas cuando callas porque estás como ausente,
+                    y me oyes desde lejos, y mi voz no te toca.
+                </textPath>
+            </text>
+        </svg>
+        
+        <h2>Ejemplo 10</h2>
+        <svg viewBox="0 0 10 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+                <linearGradient id="linearGradient1" gradientTransform="rotate(90)">
+                    <stop offset="5%" stop-color="gold" />
+                    <stop offset="95%" stop-color="red" />
+                </linearGradient>
+                <radialGradient id="radialGradient1">
+                    <stop offset="10%" stop-color="gold" />
+                    <stop offset="95%" stop-color="red" />
+                </radialGradient>
+            </defs>
+            <circle cx="5" cy="5" r="4" fill="url('#linearGradient1')" />
+            <circle cx="10" cy="5" r="4" fill="url('#radialGradient1')" />
+        </svg>
+        
+        <h2>Ejemplo 11</h2>
+        <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+                <linearGradient id="myGradient" gradientTransform="rotate(90)">
+                    <stop offset="5%" stop-color="gold" />
+                    <stop offset="95%" stop-color="red" />
+                </linearGradient>
+            </defs>
+            <circle cx="5" cy="5" r="4" fill="url('#myGradient')" />
+        </svg>
+        
+        <h2>Ejemplo 12</h2>
+        <svg viewBox="0 0 200 200" width="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+                <linearGradient id="myGradient" gradientTransform="rotate(90)">
+                    <stop offset="5%" stop-color="gold" />
+                    <stop offset="95%" stop-color="red" />
+                </linearGradient>
+            </defs>
+            <!-- using my linear gradient -->
+            <circle cx="100" cy="100" r="75" fill="url('#myGradient')" />
+            <circle cx="100" cy="100" r="50" fill="url('#myGradient')" />
+        </svg>
+    </div>
+
     <h2>
         Ejercicio 2. Crea la figura de la izquierda y añade un estilo css el
         para que al pasar el ratón encima de cada forma se ponga en
@@ -89,7 +279,7 @@
             <style>
                 .playa{
                     font-family: Georgia;
-                    font-size: 25;
+                    font-size: 25px;
                     fill: white;
                 }
             </style>
@@ -101,8 +291,174 @@
         Ejercicio 5. Modifica el ejemplo 12 añadiendo nuevos circulos
         y gradientes para obtener esto
     </h2>
-    
+    <svg viewBox="0 0 200 200" width="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+            <linearGradient id="exterior" gradientTransform="rotate(90)">
+                <stop offset="5%" stop-color="gold" />
+                <stop offset="95%" stop-color="red" />
+            </linearGradient>
+            <linearGradient id="segundo" gradientTransform="rotate(90)">
+                <stop offset="5%" stop-color="red" />
+                <stop offset="95%" stop-color="gold" />
+            </linearGradient>
+        </defs>
 
+        <circle cx="100" cy="100" r="75" fill="url('#exterior')" />
+        <circle cx="100" cy="100" r="50" fill="url('#segundo')" />
+        <circle cx="100" cy="100" r="25" fill="url('#exterior')" />
+        <circle cx="100" cy="100" r="15" fill="url('#segundo')" />
+    </svg>
+
+    <h2>
+        Ejercicio 6. Crea un texto que tenga como estilo fuente georgia y tamaño 25 que diga
+        “FRANCIA” y tenga los colores asi Rojo: #DC2432 Azul: #0f2493 . Debes jugar con tspan .
+    </h2>
+
+    <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg" width="200"
+    height="200" style="background-color: black;">
+    
+        <defs>
+            <style>
+                .FR{
+                    font-family: Georgia;
+                    font-size: 25px;
+                    fill: #DC2432;
+                }
+
+                .AN{
+                    font-family: Georgia;
+                    font-size: 25px;
+                    fill: white;
+                }
+
+                .CIA{
+                    font-family: Georgia;
+                    font-size: 25px;
+                    fill: #0f2493;
+                }
+
+            </style>
+        </defs>
+
+        <text x="-80" y="-80">
+            <tspan class="FR">FR</tspan>
+            <tspan class="AN">AN</tspan>
+            <tspan class="CIA">CIA</tspan>
+        </text>
+
+    </svg>
+    
+    <h2>
+        Ejercicio 7. Haz como el anterior para que al pasar sobre el ratón se agrande el tamaño de cada
+        letra. Debes jugar con tspan y hover.
+    </h2>
+
+    <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg" width="200"
+    height="200" style="background-color: black;">
+
+        <defs>
+            <style>
+                .letrasFuente:hover{
+                    font-size: 40px;
+                }
+            </style>
+        </defs>
+
+        <text x="-60" y="-40">
+            <tspan class="letrasFuente playa">E</tspan>
+            <tspan class="letrasFuente playa">S</tspan>
+            <tspan class="letrasFuente playa">P</tspan>
+            <tspan class="letrasFuente playa">A</tspan>
+            <tspan class="letrasFuente playa">Ñ</tspan>
+            <tspan class="letrasFuente playa">A</tspan>
+        </text>
+    
+    </svg>
+
+    <h2>
+        Ejercicio 8. Crea un texto que tenga como estilo fuente Georgia y tamaño 25 que diga “IES
+        PLAYAMAR” usando un path curvo que crees con la herramienta https://yqnn.github.io/svg-
+        path-editor/
+    </h2>
+
+    <svg viewBox="-100 -100 110 110" xmlns="http://www.w3.org/2000/svg" width="200"
+    height="200" style="background-color: black;">
+    
+    <path id="caminoTexto" d="M -77 -80 C -85 17 67 21 -53 -42 C 46 -48 -84 -62 -17 -80" stroke="white" stroke-width="1"></path>
+
+    <text class="FR">
+        <textPath xlink:href="#caminoTexto" textLength="270">
+            IES PLAYAMAR
+        </textPath>
+    </text>
+
+    </svg>
+
+    <h2>
+        Ejercicio 9. A partir del ejemplo intenta sacar los siguientes degradados
+    </h2>
+
+    <svg viewBox="0 0 200 200" width="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="background-color: black;">
+        <defs>
+            <linearGradient id="arcoiris" gradientTransform="rotate(90)">
+                <stop offset="14%" stop-color="red"/>
+                <stop offset="28%" stop-color="orange"/>
+                <stop offset="42%" stop-color="yellow"/>
+                <stop offset="56%" stop-color="green"/>
+                <stop offset="70%" stop-color="cyan"/>
+                <stop offset="84%" stop-color="blue"/>
+                <stop offset="90%" stop-color="magenta"/>
+            </linearGradient>
+        </defs>
+
+        <circle cx="100" cy="100" r="75" fill="url('#arcoiris')" />
+    </svg>
+
+    <svg viewBox="0 0 200 200" width="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="background-color: black;">
+        <defs>
+            <radialGradient id="verdeAzul">
+                <stop offset="10%" stop-color="blue"/>
+                <stop offset="20%" stop-color="green"/>
+                <stop offset="30%" stop-color="blue"/>
+                <stop offset="40%" stop-color="green"/>
+                <stop offset="50%" stop-color="blue"/>
+                <stop offset="60%" stop-color="green"/>
+                <stop offset="70%" stop-color="blue"/>
+                <stop offset="80%" stop-color="green"/>
+                <stop offset="90%" stop-color="blue"/>
+                <stop offset="100%" stop-color="green"/>
+            </radialGradient>
+        </defs>
+
+        <circle cx="100" cy="100" r="75" fill="url('#verdeAzul')" />
+    </svg>
+
+    <h2>
+        Ejercicio 10. Modifica los textos de viva torremolinos para sacar algo parecido a esto
+    </h2>
+    
+    <svg viewBox="0 -10 320 80" xmlns="http://www.w3.org/2000/svg" width="640" height="160" style="background-color: black;">
+    
+        <defs>
+            <linearGradient id="arcoiris" gradientTransform="rotate(90)">
+                <stop offset="14%" stop-color="red" />
+                <stop offset="28%" stop-color="orange" />
+                <stop offset="42%" stop-color="yellow" />
+                <stop offset="56%" stop-color="green" />
+                <stop offset="70%" stop-color="cyan" />
+                <stop offset="84%" stop-color="blue" />
+                <stop offset="90%" stop-color="magenta" />
+            </linearGradient>
+        </defs>
+    
+        <path id="caminoEj10" d="M 20,20 C 80,60 100,40 300,20" fill="none" />
+    
+        <text font-family="Verdana, Helvetica, Arial, sans-serif" font-size="30" fill="url(#arcoiris)">
+            <textPath href="#caminoEj10" textLength="280">Viva Torremolinos</textPath>
+        </text>
+    
+    </svg>
+    
 </body>
 
 </html>
