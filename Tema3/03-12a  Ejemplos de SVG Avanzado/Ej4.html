@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>4. Modifica este ejemplo para cambiar la figura por un triangulo y también la imagen</h2>
+</body>
+
+    <img src="https://i.postimg.cc/5Ns1NG6s/palm-tree-wallpapers-27997-4355712.jpg" class="mask" alt="Palmeras" />
+
+    <style>
+        .mask {
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2 2 Q50 28 98 2 Q72 50 98 98 Q50 72 2 98 Q28 50 2 2Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2 2 Q50 28 98 2 Q72 50 98 98 Q50 72 2 98 Q28 50 2 2Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        }
+    
+        img {
+            width: 70%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            /* imagen cuadrada */
+            object-fit: cover;
+            /* recorta sin deformar */
+        }
+    </style>
+
+</html>
