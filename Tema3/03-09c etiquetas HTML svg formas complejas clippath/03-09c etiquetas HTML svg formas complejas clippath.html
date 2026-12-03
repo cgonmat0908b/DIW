@@ -12,6 +12,245 @@
     <h2>Nombre: Cristian González Mateo</h2>
     <h2>Práctica: 03-09c etiquetas HTML svg formas complejas clippath</h2>
     
+    <h2>
+        Ejercicio 0 : HAZ todos los ejemplos en un html separados por h2
+    </h2>
+
+    <h2>Ejemplo 1</h2>
+    <svg width="200" height="150">
+        <image href="foto.jpg" x="10" y="10" width="180" height="130" />
+    </svg>
+    
+    <h2>Ejemplo 2</h2>
+    <svg width="200" height="80">
+        <circle id="c" cx="0" cy="0" r="10" fill="red" />
+        <use href="#c" x="30" y="30" />
+        <use href="#c" x="80" y="30" />
+    </svg>
+    
+    <h2>Ejemplo 3</h2>
+    <svg width="200" height="80">
+        <defs>
+            <rect id="sq" width="30" height="30" fill="gold" />
+        </defs>
+        <use href="#sq" x="10" y="20" />
+    </svg>
+    
+    <h2>Ejemplo 4</h2>
+    <svg width="200" height="80">
+        <defs>
+            <rect id="sq2" width="30" height="30" fill="gold" />
+        </defs>
+        <use href="#sq2" x="20" y="20" />
+    </svg>
+    
+    <h2>Ejemplo 5</h2>
+    <svg width="200" height="80">
+        <defs>
+            <circle id="dot" cx="0" cy="0" r="10" fill="red" />
+        </defs>
+        <use href="#dot" x="30" y="40" />
+        <use href="#dot" x="80" y="40" />
+        <use href="#dot" x="130" y="40" />
+    </svg>
+    
+    <h2>Ejemplo 6</h2>
+    <svg width="200" height="100">
+        <g transform="translate(30,20)" fill="blue">
+            <circle cx="0" cy="0" r="10" />
+            <circle cx="30" cy="0" r="10" />
+        </g>
+    </svg>
+    
+    <h2>Ejemplo 7</h2>
+    <svg width="200" height="100">
+        <g transform="translate(30,20)" fill="blue">
+            <circle cx="0" cy="0" r="10" />
+            <circle cx="30" cy="0" r="10" />
+        </g>
+    </svg>
+    
+    <h2>Ejemplo 8</h2>
+    <svg width="200" height="80">
+        <symbol id="star" viewBox="0 0 50 50">
+            <polygon points="25,0 32,18 50,18 36,30 42,50 25,38 8,50 14,30 0,18 18,18" />
+        </symbol>
+        <use href="#star" x="10" y="10" width="50" height="50" />
+        <use href="#star" x="70" y="10" width="25" height="25" />
+    </svg>
+    
+    <h2>Ejemplo 9</h2>
+    <svg width="200" height="80">
+        <symbol id="star2" viewBox="0 0 50 50">
+            <polygon points="25,0 32,18 50,18 36,30 42,50 25,38 8,50 14,30 0,18 18,18" fill="orange" />
+        </symbol>
+        <use href="#star2" x="10" y="10" width="50" height="50" />
+    </svg>
+    
+    <h2>Ejemplo 10</h2>
+    <svg width="150" height="100">
+        <defs>
+            <clipPath id="clip">
+                <circle cx="75" cy="50" r="40" />
+            </clipPath>
+        </defs>
+        <image href="b.jpg" width="150" height="100" clip-path="url(#clip)" />
+    </svg>
+    
+    <h2>Ejemplo 11</h2>
+    <svg width="120" height="80">
+        <defs>
+            <clipPath id="clip2">
+                <circle cx="60" cy="40" r="30" />
+            </clipPath>
+        </defs>
+        <rect width="120" height="80" fill="purple" clip-path="url(#clip2)" />
+    </svg>
+    
+    <h2>Ejemplo 12</h2>
+    <svg width="150" height="100">
+        <defs>
+            <mask id="m">
+                <radialGradient id="g">
+                    <stop offset="0%" stop-color="white" />
+                    <stop offset="100%" stop-color="black" />
+                </radialGradient>
+                <rect width="150" height="100" fill="url(#g)" />
+            </mask>
+        </defs>
+        <rect width="150" height="100" fill="orange" mask="url(#m)" />
+    </svg>
+    
+    <h2>Ejemplo 13</h2>
+    <svg width="120" height="80">
+        <defs>
+            <mask id="m2">
+                <circle cx="60" cy="40" r="30" fill="white" />
+            </mask>
+        </defs>
+        <rect width="120" height="80" fill="black" mask="url(#m2)" />
+    </svg>
+    
+    <h2>Ejemplo 14</h2>
+    <svg width="150" height="100">
+        <defs>
+            <pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="5" fill="red" />
+            </pattern>
+        </defs>
+        <rect width="150" height="100" fill="url(#p)" />
+    </svg>
+    
+    <h2>Ejemplo 15</h2>
+    <svg width="120" height="80">
+        <defs>
+            <pattern id="p2" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="5" cy="5" r="3" fill="red" />
+            </pattern>
+        </defs>
+        <rect width="120" height="80" fill="url(#p2)" />
+    </svg>
+
+    <h2>
+        Ejercicio 1: Creación de piezas base y agrupación (&lt;g>, &lt;defs>) Crea un lienzo &gt;svg> de
+        400x300. Dentro de una zona &lt;defs>, define dos elementos que no se dibujen directamente:
+        • Un grupo &lt;g id="arbol"> formado por un tronco rectangular marrón y una copa
+        circular verde.
+        • Un círculo simple &lt;circle id="nube-pieza"> de radio 20 y color blanco con borde
+        gris suave.
+    </h2>
+
+    <svg 0 0 400 300 width="400" height="300" style="background-color: grey;">
+        <defs>
+            <g id="arbol">
+                <rect x="15" y="90" width="10" height="40" fill="brown"></rect>
+                <circle cx="20" cy="75" r="20" fill="green"></circle>
+            </g>
+
+            <circle id="nube-pieza" r="20" fill="white" stroke="lightgrey" stroke-width="1"></circle>
+        </defs>
+    </svg>
+
+    <h2>
+        Ejercicio 2: Reutilización y composición de escena (&lt;use>) Usando el lienzo del Ejercicio 1, dibuja
+        primero un fondo rectangular azul claro (cielo) y otro verde en la parte inferior (suelo). A
+        continuación, utiliza la etiqueta &lt;use> para:
+        • Colocar tres copias del #arbol en distintas posiciones (x, y) del suelo, aplicando
+        transform="scale(...)" en al menos uno de ellos para variar su tamaño.
+        • Combinar varias instancias de #nube-pieza desplazadas ligeramente en x e y para
+        formar dos nubes en el cielo.
+    </h2>
+    
+    <svg 0 0 400 300 width="400" height="300" style="background-color: lightgrey;">
+    
+        <!-- Cielo-->
+        <rect x="0" y="0" width="400" height="200" fill="lightblue"></rect>
+        <!--Suelo-->
+        <rect x="0" y="200" width="400" height="100" fill="lightgreen"></rect>
+
+        <!--Arboles-->
+        <use href="#arbol" x="30" y="100"></use>
+        <use href="#arbol" x="60" y="50" transform="scale(2, 1.5)"></use>
+        <use href="#arbol" x="250" y="80"></use>
+
+        <!--Nube izquierda-->
+        <use href="#nube-pieza" x="70" y="40"></use>
+        <use href="#nube-pieza" x="90" y="50"></use>
+        <use href="#nube-pieza" x="50" y="50"></use>
+
+        <!--Nube derecha-->
+        <use href="#nube-pieza" x="200" y="70"></use>
+        <use href="#nube-pieza" x="220" y="80"></use>
+        <use href="#nube-pieza" x="240" y="70"></use>
+
+    </svg>
+
+    <h2>
+        Ejercicio 3: Iconos escalables (&lt;symbol>) Define un &lt;symbol id="sol" viewBox="0 0
+        100 100"> que contenga un círculo amarillo central y varios rayos triangulares o lineales
+        alrededor. Inserta este símbolo en tu escena usando &lt;use> en la esquina superior derecha con un
+        tamaño de 60x60. Crea además una segunda versión en otro rincón (o fuera de la escena, como
+        muestra de interfaz) con un tamaño de 25x25 comprobando que mantiene sus proporciones sin
+        deformarse.
+    </h2>
+
+    <svg width="200" height="200" style="background-color: cyan;">
+        <defs>
+            <symbol id="sol" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="25" fill="yellow"></circle>
+                <!--Linea derecha-->
+                <line x1="75" x2="100" y1="50" y2="50" stroke="orange" stroke-width="5"></line>
+                <!--Linea izquierda-->
+                <line x1="25" x2="0" y1="50" y2="50" stroke="orange" stroke-width="5"></line>
+                <!--Linea abajo-->
+                <line x1="50" x2="50" y1="75" y2="100" stroke="orange" stroke-width="5"></line>
+                <!--Linea arriba-->
+                <line x1="50" x2="50" y1="25" y2="0" stroke="orange" stroke-width="5"></line>
+                <!--Linea arriba dch-->
+                <line x1="67.5" x2="85" y1="32.5" y2="12.5" stroke="orange" stroke-width="5"></line>
+                <!--Linea arriba izq-->
+                <line x1="32.5" x2="15" y1="32.5" y2="12.5" stroke="orange" stroke-width="5"></line>
+                <!--Linea abajo dch-->
+                <line x1="67.5" x2="85" y1="67.5" y2="85" stroke="orange" stroke-width="5"></line>
+                <!--Linea abajo izq-->
+                <line x1="32.5" x2="15" y1="67.5" y2="85" stroke="orange" stroke-width="5"></line>
+            </symbol>
+        </defs>
+
+        <use href="#sol" x="130" y="10" width="60" height="60"></use>
+        <use href="#sol" x="0" y="10" width="25" height="25"></use>
+    </svg>
+
+    <h2>
+        Ejercicio 4: Recorte duro de imagen o paisaje (&lt;clipPath>) Crea un nuevo &lt;svg> de
+        300x300 e inserta una imagen raster (&lt;image>) que ocupe todo el lienzo (puedes usar
+        cualquier URL de foto o un rectángulo con varios elementos dentro si trabajas sin imágenes
+        externas). Define en &lt;defs> un &lt;clipPath id="ventana-circular"> compuesto por
+    
+        dos círculos superpuestos (simulando unos prismáticos) y aplícalo a la imagen mediante clip-
+        path="url(#ventana-circular)".
+    </h2>
+
 </body>
 
 </html>
