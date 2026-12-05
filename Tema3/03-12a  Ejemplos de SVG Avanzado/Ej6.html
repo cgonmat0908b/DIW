@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efecto linterna rectangular</title>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+        }
+
+        h1 {
+            position: absolute;
+            font-family: "IBM Plex Mono", monospace;
+            color: #f1afd0;
+        }
+
+        img {
+            width: 100vw;
+            height: 100vh;
+            max-height: 100%;
+            clip-path: url(#clipping);
+        }
+
+        #target {
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 6. Modifica este cambiando el texto y la imagen de fondo,
+    y que en vez de salir un círculo salga un rectángulo. -->
+
+    <h1>Mueve el ratón para descubrir la imagen...</h1>
+
+    <!-- Cambia el src por la imagen que quieras -->
+    <img src="https://images6.alphacoders.com/925/925904.jpg" alt="">
+
+    <svg width="0" height="0">
+        <clipPath id="clipping">
+            <rect id="target" x="0" y="0" width="0" height="0" />
+        </clipPath>
+    </svg>
+
+    <script>
+        const img = document.querySelector("img");
+        const rectangulo = document.querySelector("#target");
+        const ANCHO = 300;
+        const ALTO = 180;
+
+        document.addEventListener("mousemove", (e) => {
+            const rect = img.getBoundingClientRect();
+            // Restamos la mitad para centrar el rectángulo en el cursor
+            rectangulo.setAttribute("x", e.clientX - rect.left - ANCHO / 2);
+            rectangulo.setAttribute("y", e.clientY - rect.top - ALTO / 2);
+            rectangulo.setAttribute("width", ANCHO);
+            rectangulo.setAttribute("height", ALTO);
+        });
+
+        document.documentElement.addEventListener("mouseleave", () => {
+            rectangulo.setAttribute("width", 0);
+            rectangulo.setAttribute("height", 0);
+        });
+    </script>
+
+</body>
+
+</html>
